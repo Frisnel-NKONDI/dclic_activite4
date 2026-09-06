@@ -17,6 +17,168 @@ class MonAppli extends StatelessWidget {
   }
 }
 
+class PartieTitre extends StatelessWidget {
+  const PartieTitre({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Magazine Infos',
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Color.fromARGB(255, 243, 33, 156),
+            ),
+          ),
+          SizedBox(height: 4),
+          Text(
+            'L\'actualité à portée de main',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PartieTexte extends StatelessWidget {
+  const PartieTexte({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: const Text(
+        'Magazine Infos est un magazine numérique qui vous offre des '
+        'articles exclusifs sur l\'actualité nationale et internationale, '
+        'les tendances technologiques, les innovations, la culture, '
+        'la mode et bien plus encore. Abonnez-vous dès maintenant pour '
+        'ne rien manquer de l\'actualité !',
+        textAlign: TextAlign.justify,
+        style: TextStyle(
+          fontSize: 14,
+          height: 1.5,
+        ),
+      ),
+    );
+  }
+}
+
+class PartieIcone extends StatelessWidget {
+  const PartieIcone({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildIconColumn(Icons.phone, 'TEL'),
+          _buildIconColumn(Icons.email, 'MAIL'),
+          _buildIconColumn(Icons.share, 'PARTAGE'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildIconColumn(IconData icon, String label) {
+    return Column(
+      children: [
+        Icon(
+          icon,
+          color: const Color.fromARGB(255, 243, 33, 156),
+          size: 30,
+        ),
+        const SizedBox(height: 5),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Color.fromARGB(255, 243, 33, 156),
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+
+class PartieRubrique extends StatelessWidget {
+  const PartieRubrique({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          // Image 1
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'assets/images/rubrique1.jpg',
+              height: 120,
+              width: 150,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  height: 120,
+                  width: 150,
+                  color: Colors.grey.shade300,
+                  child: const Center(
+                    child: Text(
+                      'Flutter',
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 10),
+
+          // Image 2
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'assets/images/rubrique2.jpg',
+              height: 120,
+              width: 150,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  height: 120,
+                  width: 150,
+                  color: Colors.grey.shade300,
+                  child: const Center(
+                    child: Text(
+                      'D-clic',
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key});
 
@@ -35,28 +197,26 @@ class PageAccueil extends StatelessWidget {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.menu, color: Colors.white),
-          onPressed: (){
-
+          onPressed: () {
+            // Action menu
           },
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search, color: Colors.white),
-            onPressed: (){
-
+            onPressed: () {
+              // Action recherche
             },
           ),
         ],
       ),
-
-
-      body: Center(
+      body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Image principale
             Image.asset(
               'assets/images/01.jpg',
-              height: 300,
+              height: 250,
               width: double.infinity,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
@@ -72,15 +232,20 @@ class PageAccueil extends StatelessWidget {
                 );
               },
             ),
+
+            // Widgets personnalisés
+            const PartieTitre(),
+            const PartieTexte(),
+            const PartieIcone(),
+            const PartieRubrique(),
+
             const SizedBox(height: 20),
-           ],
+          ],
         ),
       ),
-
       floatingActionButton: FloatingActionButton(
-        backgroundColor:const Color.fromARGB(255, 243, 33, 156),
+        backgroundColor: const Color.fromARGB(255, 243, 33, 156),
         onPressed: () {
-          // Affichage du message
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Tu as cliqué dessus !'),
