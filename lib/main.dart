@@ -1,6 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'controllers/redacteur_controller.dart';
+import 'views/ajout_redacteur_page.dart';
+import 'views/redacteur_info_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MonAppli());
 }
 
@@ -59,10 +65,10 @@ class PartieTexte extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: const Text(
         'Magazine Infos est un magazine numérique qui vous offre des '
-        'articles exclusifs sur l\'actualité nationale et internationale, '
-        'les tendances technologiques, les innovations, la culture, '
-        'la mode et bien plus encore. Abonnez-vous dès maintenant pour '
-        'ne rien manquer de l\'actualité !',
+            'articles exclusifs sur l\'actualité nationale et internationale, '
+            'les tendances technologiques, les innovations, la culture, '
+            'la mode et bien plus encore. Abonnez-vous dès maintenant pour '
+            'ne rien manquer de l\'actualité !',
         textAlign: TextAlign.justify,
         style: TextStyle(
           fontSize: 14,
@@ -113,7 +119,6 @@ class PartieIcone extends StatelessWidget {
   }
 }
 
-
 class PartieRubrique extends StatelessWidget {
   const PartieRubrique({super.key});
 
@@ -124,7 +129,6 @@ class PartieRubrique extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          // Image 1
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.asset(
@@ -148,8 +152,6 @@ class PartieRubrique extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-
-          // Image 2
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.asset(
@@ -178,13 +180,60 @@ class PartieRubrique extends StatelessWidget {
   }
 }
 
-
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Instanciation du contrôleur (accès Firestore)
+    final RedacteurController controller = RedacteurController();
+
     return Scaffold(
+      // 👇 Drawer avec les deux entrées du module rédacteurs
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(
+                color: Color.fromARGB(255, 243, 33, 156),
+              ),
+              child: Text(
+                'Magazine Infos',
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.person_add),
+              title: const Text('Ajouter un Rédacteur'),
+              onTap: () {
+                Navigator.pop(context); // ferme le Drawer
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        AjoutRedacteurPage(controller: controller),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.people),
+              title: const Text('Informations des Rédacteurs'),
+              onTap: () {
+                Navigator.pop(context); // ferme le Drawer
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        RedacteurInfoPage(controller: controller),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 243, 33, 156),
         title: const Text(
@@ -195,25 +244,22 @@ class PageAccueil extends StatelessWidget {
           ),
         ),
         centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.menu, color: Colors.white),
-          onPressed: () {
-            // Action menu
-          },
+        leading: Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu, color: Colors.white),
+            onPressed: () => Scaffold.of(context).openDrawer(),
+          ),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search, color: Colors.white),
-            onPressed: () {
-              // Action recherche
-            },
+            onPressed: () {},
           ),
         ],
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Image principale
             Image.asset(
               'assets/images/01.jpg',
               height: 250,
@@ -232,13 +278,10 @@ class PageAccueil extends StatelessWidget {
                 );
               },
             ),
-
-            // Widgets personnalisés
             const PartieTitre(),
             const PartieTexte(),
             const PartieIcone(),
             const PartieRubrique(),
-
             const SizedBox(height: 20),
           ],
         ),
